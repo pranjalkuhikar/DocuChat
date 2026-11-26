@@ -124,6 +124,8 @@ _Built with ❤️ for intelligent document interaction._
 
 ---
 
+<a id="known-limitations"></a>
+
 ## ⚠️ Known limitations
 
 Honest scoping — these are the things a reviewer should know before reading the code,
