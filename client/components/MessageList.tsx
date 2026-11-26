@@ -6,7 +6,7 @@ import { Message } from "@/types";
 interface MessageListProps {
   messages: Message[];
   isLoading: boolean;
-  messagesEndRef: React.RefObject<HTMLDivElement>;
+  messagesEndRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export const MessageList: React.FC<MessageListProps> = ({

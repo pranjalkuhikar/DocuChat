@@ -117,13 +117,13 @@ export default function Home() {
           <FileUpload
             onFileSelect={handleFileUpload}
             isLoading={isUploading}
-            error={error}
+            error={error ?? undefined}
           />
 
           <URLAnalyzer
             onSubmit={handleUrlSubmit}
             isLoading={isUploading}
-            error={error}
+            error={error ?? undefined}
           />
         </Sidebar>
 
