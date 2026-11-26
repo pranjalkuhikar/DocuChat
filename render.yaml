@@ -1,0 +1,35 @@
+# Deploy the DocuChat API on Render's free tier.
+# Frontend goes to Vercel separately — see docs/DEPLOY.md.
+services:
+  - type: web
+    name: docuchat-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --legacy-peer-deps
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      # Render injects PORT itself; do not set it.
+      - key: NODE_VERSION
+        value: "20"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: COHERE_API_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX
+        sync: false
+      - key: IMAGEKIT_PUBLIC_KEY
+        sync: false
+      - key: IMAGEKIT_PRIVATE_KEY
+        sync: false
+      - key: IMAGEKIT_URL_ENDPOINT
+        sync: false
+      # Set this to your Vercel URL so the API only answers that origin.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Set this to any random string to protect /api/clear on the public demo.
+      - key: DEMO_ADMIN_TOKEN
+        sync: false

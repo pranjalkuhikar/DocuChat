@@ -9,6 +9,8 @@ import {
 
 const router = express.Router();
 
+router.get("/health", (req, res) => res.json({ status: "ok", uptime: process.uptime() }));
+
 router.post("/upload", upload.single("pdf"), validateFile, docUpload);
 router.post("/url", validateURL, processURL);
 router.post("/chat", validateMessage, chat);

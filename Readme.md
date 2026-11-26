@@ -121,3 +121,29 @@ This project is licensed under the ISC License.
 
 ---
 _Built with ❤️ for intelligent document interaction._
+
+---
+
+## ⚠️ Known limitations
+
+Honest scoping — these are the things a reviewer should know before reading the code,
+and the things I'd fix next.
+
+- **Answers have no citations.** The response is generated only from the top-3
+  retrieved chunks, but the API returns the text alone — no source filename, no page
+  number. You can't verify a claim against the PDF. Returning `metadata` from the
+  retrieved documents is the next change.
+- **Single-tenant by design.** `server/src/utils/rag.js` writes to one Pinecone index
+  with no namespace, so every visitor's documents share one vector space. Clearing the
+  database clears it for everyone. Fine for a demo; not fine for users.
+- **The RAG pipeline has no tests.** CI covers the client build and server syntax only.
+  Chunking and retrieval are untested — the two things most likely to break.
+- **Uploads are synchronous.** A 25 MB PDF holds the request open while chunking and
+  embedding run, and the server times out at 120 s. A queue would be the real fix.
+- **The demo API is public.** `ALLOWED_ORIGINS` and `DEMO_ADMIN_TOKEN` gate CORS and
+  `DELETE /api/clear` when set; without them the API answers any origin.
+
+## 🚀 Deploying it yourself
+
+Free-tier walkthrough (Vercel + Render + Pinecone, ~15 min): see
+[docs/DEPLOY.md](docs/DEPLOY.md).
